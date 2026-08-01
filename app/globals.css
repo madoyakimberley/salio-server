@@ -1,26 +1,233 @@
+/* app/globals.css */
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Kawaii — light */
+  --surface: #fdf6ec;
+  --surface-dim: #f5e9dc;
+  --surface-bright: #ffffff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fdf6ec;
+  --surface-container: #fceff3;
+  --surface-container-high: #f7e3ea;
+  --surface-container-highest: #f2d8e2;
+  --on-surface: #502033;
+  --on-surface-variant: #7b4458;
+  --inverse-surface: #352f30;
+  --inverse-on-surface: #ebe0e1;
+  --outline: #9d8c90;
+  --outline-variant: #e3d5d8;
+  --surface-tint: #ffb7ce;
+
+  --primary: #e85d9e;
+  --on-primary: #ffffff;
+  --primary-container: #ffdfe7;
+  --on-primary-container: #7b1f45;
+  --inverse-primary: #ffb7ce;
+
+  --secondary: #7c5cbf;
+  --on-secondary: #ffffff;
+  --secondary-container: #ebdcff;
+  --on-secondary-container: #38265b;
+
+  --tertiary: #2e9e52;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #d4f7de;
+  --on-tertiary-container: #00632d;
+
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+
+  --background: #fdf6ec;
+  --on-background: #502033;
+  --surface-variant: #f2d8e2;
+}
+
+.dark {
+  /* Midnight Kawaii — dark, straight from your spec */
+  --surface: #171213;
+  --surface-dim: #171213;
+  --surface-bright: #3e3839;
+  --surface-container-lowest: #120d0e;
+  --surface-container-low: #201a1b;
+  --surface-container: #241e1f;
+  --surface-container-high: #2e282a;
+  --surface-container-highest: #3a3334;
+  --on-surface: #ebe0e1;
+  --on-surface-variant: #d5c2c6;
+  --inverse-surface: #ebe0e1;
+  --inverse-on-surface: #352f30;
+  --outline: #9d8c90;
+  --outline-variant: #514347;
+  --surface-tint: #fab3ca;
+
+  --primary: #ffdfe7;
+  --on-primary: #502033;
+  --primary-container: #ffb7ce;
+  --on-primary-container: #7b4458;
+  --inverse-primary: #864d61;
+
+  --secondary: #d3bcfc;
+  --on-secondary: #38265b;
+  --secondary-container: #523f76;
+  --on-secondary-container: #c4aeed;
+
+  --tertiary: #96fdab;
+  --on-tertiary: #003917;
+  --tertiary-container: #7ae091;
+  --on-tertiary-container: #00632d;
+
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+
+  --background: #171213;
+  --on-background: #ebe0e1;
+  --surface-variant: #3a3334;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-surface-tint: var(--surface-tint);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-inverse-primary: var(--inverse-primary);
+
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+
+  --color-tertiary: var(--tertiary);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+
+  --color-background: var(--background);
+  --color-on-background: var(--on-background);
+  --color-surface-variant: var(--surface-variant);
+
+  /* --- back-compat aliases so AppShell / ThemeToggle keep working --- */
+  --color-cream: var(--background);
+  --color-card: var(--surface-container);
+  --color-salio-maroon: var(--on-background);
+  --color-salio-pink: var(--primary);
+  --color-salio-pinklight: var(--surface-container);
+  --color-salio-lavender: var(--secondary);
+  --color-salio-mint: var(--tertiary);
+  --color-border-soft: var(--outline-variant);
+  --radius-bubble: var(--radius-md);
+  --radius-pill: var(--radius-full);
+
+  /* fonts */
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Be Vietnam Pro", sans-serif;
+  --font-label: "Space Grotesk", sans-serif;
+
+  /* radius scale, per spec */
+  --radius-sm: 0.5rem;
+  --radius: 1rem;
+  --radius-md: 1.5rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-full: 9999px;
+
+  /* spacing tokens, per spec */
+  --spacing-gutter: 20px;
+  --spacing-mobile: 16px;
+  --spacing-desktop: 40px;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--on-background);
+  font-family: var(--font-body);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Level 2 "sticker" elevation from the spec */
+.elevate-sticker {
+  box-shadow: 2px 4px 0 0 color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+/* Glassmorphism for nav bars/overlays, per spec */
+.glass {
+  backdrop-filter: blur(20px);
+  background: color-mix(in srgb, white 10%, transparent);
+}
+
+@media (max-width: 767px) {
+  main {
+    padding-bottom: 5.5rem;
+  }
+}
+.jelly-button {
+  box-shadow: 0 4px 0 0 var(--on-primary-container);
+  transition: all 0.1s ease;
+}
+.jelly-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 0 var(--on-primary-container);
+}
+.cloud-card {
+  box-shadow: 0 20px 40px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.inner-sunken {
+  box-shadow: inset 2px 2px 8px
+    color-mix(in srgb, var(--primary) 8%, transparent);
+}
+.floating-mascot {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+}
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  animation: twinkle 3s infinite;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
 }
