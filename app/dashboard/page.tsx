@@ -1,6 +1,12 @@
 // app/dashboard/page.tsx
 import { and, eq } from "drizzle-orm";
-import { Smartphone, Landmark, ShieldCheck, AlertTriangle } from "lucide-react";
+import {
+  Smartphone,
+  Landmark,
+  ShieldCheck,
+  AlertTriangle,
+  HandCoins,
+} from "lucide-react";
 import Link from "next/link";
 import { db } from "../../db";
 import {
@@ -8,6 +14,7 @@ import {
   budgetCategories,
   obligations,
   pendingEntries,
+  loans,
   users,
 } from "../../db/schema";
 import { requireOwnUserId } from "../../lib/auth";
@@ -19,6 +26,7 @@ import {
   relativeDay,
 } from "../../lib/format";
 import { buildSavingsInsight } from "../../lib/insights";
+import { calculateOwedWithInterest } from "../../lib/loanInterest";
 
 // Always fetch fresh balances/bills — this page is per-user financial state,
 // never something to statically cache.
@@ -32,7 +40,7 @@ export default async function DashboardPage() {
   // before this component even runs.
   const userId = await requireOwnUserId();
 
-  const [userRows, acctRows, unpaidBills, budgetRows, pendingRows] =
+  const [userRows, acctRows, unpaidBills, budgetRows, pendingRows, loanRows] =
     await Promise.all([
       db.select().from(users).where(eq(users.id, userId)).limit(1),
       db.select().from(accounts).where(eq(accounts.userId, userId)),
@@ -60,6 +68,10 @@ export default async function DashboardPage() {
           ),
         )
         .limit(3),
+      db
+        .select()
+        .from(loans)
+        .where(and(eq(loans.userId, userId), eq(loans.status, "active"))),
     ]);
 
   const user = userRows[0];
@@ -107,6 +119,21 @@ export default async function DashboardPage() {
   const goalTarget = Number(targetGoal?.goalAmount ?? 0);
   const goalPct =
     goalTarget > 0 ? Math.min((goalAllocated / goalTarget) * 100, 100) : 0;
+
+  // Loans snapshot — owed figure includes accrued interest, same calculation
+  // the Loans page uses, so the two numbers never disagree.
+  const loanTotals = loanRows.reduce(
+    (acc, l) => {
+      const { owedNow } = calculateOwedWithInterest(
+        Number(l.amountBorrowed),
+        Number(l.amountRepaid),
+        Number(l.interestRate),
+        l.createdAt ?? new Date(),
+      );
+      return { owedNow: acc.owedNow + owedNow, count: acc.count + 1 };
+    },
+    { owedNow: 0, count: 0 },
+  );
 
   return (
     <AppShell
@@ -218,9 +245,11 @@ export default async function DashboardPage() {
                     {relativeDay(entry.capturedAt ?? new Date())}
                   </p>
                   <p className="text-sm">
-                    {entry.counterparty
-                      ? `paid to ${entry.counterparty}`
-                      : "Uncategorized transaction"}
+                    {entry.item
+                      ? entry.item
+                      : entry.counterparty
+                        ? `paid to ${entry.counterparty}`
+                        : "Uncategorized transaction"}
                   </p>
                   <div className="mt-2 flex gap-1.5">
                     {["Need", "Want", "Outing"].map((tag) => (
@@ -270,6 +299,40 @@ export default async function DashboardPage() {
               <Landmark size={28} className="opacity-80" />
             </div>
           </div>
+        </section>
+
+        {/* Loans snapshot */}
+        <section>
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="font-display text-base font-semibold">Loans</h2>
+            <Link
+              href="/dashboard/loans"
+              className="text-xs font-medium text-primary hover:underline"
+            >
+              Manage Loans →
+            </Link>
+          </div>
+          {loanTotals.count === 0 ? (
+            <div className="cloud-card rounded-md bg-surface-container-lowest px-5 py-4 text-sm text-on-surface-variant">
+              No active loans — nothing owed right now.
+            </div>
+          ) : (
+            <div className="cloud-card flex items-center justify-between rounded-md bg-secondary-container px-5 py-5 text-on-secondary-container">
+              <div>
+                <p className="text-sm font-medium opacity-90">
+                  {loanTotals.count} active{" "}
+                  {loanTotals.count === 1 ? "loan" : "loans"}
+                </p>
+                <p className="mt-1 font-display text-xl font-bold">
+                  {formatKES(loanTotals.owedNow)}
+                </p>
+                <p className="mt-1 text-[11px] opacity-80">
+                  total owed, including accrued interest
+                </p>
+              </div>
+              <HandCoins size={28} className="opacity-80" />
+            </div>
+          )}
         </section>
 
         {/* Dreams & Safety */}

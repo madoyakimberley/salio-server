@@ -9,6 +9,7 @@ import {
   Landmark,
   Receipt,
   ShieldCheck,
+  ArrowLeftRight,
   Bell,
   Settings,
   Plus,
@@ -16,7 +17,22 @@ import {
 import { ThemeToggle } from "./ThemeToggle";
 import { LogoutButton } from "./LogoutButton";
 
-const NAV_ITEMS = [
+const SIDEBAR_ITEMS = [
+  { href: "/dashboard", label: "Dashboard", icon: LayoutGrid },
+  {
+    href: "/dashboard/transactions",
+    label: "Transactions",
+    icon: ArrowLeftRight,
+  },
+  { href: "/dashboard/budgets", label: "Budgets", icon: Wallet },
+  { href: "/dashboard/loans", label: "Loans", icon: Landmark },
+  { href: "/dashboard/bills", label: "Bills", icon: Receipt },
+  { href: "/dashboard/safety", label: "Safety", icon: ShieldCheck },
+] as const;
+
+// Mobile bottom nav stays at 5 — Transactions is reachable there via the
+// dashboard's "Uncategorized Entries →" link instead of a 6th tab.
+const MOBILE_NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutGrid },
   { href: "/dashboard/budgets", label: "Budgets", icon: Wallet },
   { href: "/dashboard/loans", label: "Loans", icon: Landmark },
@@ -47,7 +63,7 @@ export function AppShell({
         </div>
 
         <nav className="flex flex-1 flex-col gap-1">
-          {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+          {SIDEBAR_ITEMS.map(({ href, label, icon: Icon }) => {
             const active = pathname === href;
             return (
               <Link
@@ -75,7 +91,7 @@ export function AppShell({
         </Link>
 
         <div className="cloud-card mt-4 rounded-md bg-surface-container-high px-4 py-3 text-xs text-on-surface-variant">
-          <p className="font-semibold text-on-surface">Ganbatte!</p>
+          <p className="font-semibold text-on-surface">Financial Warrior!</p>
           <p>Ready to save today?</p>
         </div>
 
@@ -101,14 +117,18 @@ export function AppShell({
         </span>
         <div className="flex items-center gap-3">
           <ThemeToggle />
-          <button aria-label="Notifications" className="relative">
+          <Link
+            href="/dashboard/transactions"
+            aria-label="Transactions"
+            className="relative"
+          >
             <Bell size={20} />
             {notificationCount > 0 && (
               <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-error text-[10px] text-on-error">
                 {notificationCount}
               </span>
             )}
-          </button>
+          </Link>
           <LogoutButton variant="icon" />
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-on-primary">
             {initials}
@@ -120,9 +140,9 @@ export function AppShell({
         {children}
       </main>
 
-      {/* Mobile bottom nav */}
+      {/* Mobile bottom nav — 5 items */}
       <nav className="glass fixed inset-x-0 bottom-0 z-20 flex items-center justify-around border-t border-outline-variant bg-surface-container-low py-2 md:hidden">
-        {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+        {MOBILE_NAV_ITEMS.map(({ href, label, icon: Icon }) => {
           const active = pathname === href;
           return (
             <Link

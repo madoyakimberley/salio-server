@@ -109,6 +109,9 @@ export const loans = mysqlTable("loans", {
   amountRepaid: decimal("amount_repaid", { precision: 10, scale: 2 }).default(
     "0",
   ),
+  interestRate: decimal("interest_rate", { precision: 5, scale: 2 })
+    .notNull()
+    .default("0"),
   status: mysqlEnum("status", ["active", "paid"]).notNull().default("active"),
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -119,6 +122,7 @@ export const pendingEntries = mysqlTable("pending_entries", {
     .notNull()
     .references(() => users.id),
   amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  item: varchar("item", { length: 150 }),
   source: mysqlEnum("source", ["mpesa", "bank"]).notNull(),
   code: varchar("code", { length: 50 }),
   counterparty: varchar("counterparty", { length: 150 }),

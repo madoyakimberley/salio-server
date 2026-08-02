@@ -1,7 +1,7 @@
 // app/(auth)/onboarding/page.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Plus, Trash2 } from "lucide-react";
 import { api } from "../../../lib/api";
@@ -34,6 +34,27 @@ export default function OnboardingPage() {
   const [parseNotice, setParseNotice] = useState<string | null>(null);
   const [bankBalance, setBankBalance] = useState("");
 
+  // Auto-parse: fires automatically as the user types/pastes, debounced
+  // so it doesn't try to parse on every single keystroke.
+  useEffect(() => {
+    if (!usesMpesa || smsText.trim().length < 10) {
+      setParseNotice(null);
+      return;
+    }
+    const timer = setTimeout(() => {
+      const parsed = parseMpesaBalance(smsText);
+      if (parsed === null) {
+        setParseNotice(
+          "Couldn't find a balance in that message — enter it manually below.",
+        );
+      } else {
+        setParseNotice(null);
+        setMpesaBalance(String(parsed));
+      }
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [smsText, usesMpesa]);
+
   // ---- Step 2: Bills ----
   const [bills, setBills] = useState<Bill[]>([
     { name: "", amountOwed: "", dueDate: "" },
@@ -52,18 +73,6 @@ export default function OnboardingPage() {
   const [outingLimit, setOutingLimit] = useState("");
   const [rewardName, setRewardName] = useState("");
   const [rewardGoal, setRewardGoal] = useState("");
-
-  function handleParse() {
-    const parsed = parseMpesaBalance(smsText);
-    if (parsed === null) {
-      setParseNotice(
-        "Couldn't find a balance in that message — enter it manually below.",
-      );
-      return;
-    }
-    setParseNotice(null);
-    setMpesaBalance(String(parsed));
-  }
 
   function updateBill(idx: number, patch: Partial<Bill>) {
     setBills((prev) =>
@@ -235,13 +244,10 @@ export default function OnboardingPage() {
                   rows={3}
                   className="w-full px-5 py-3 rounded-2xl border-none bg-surface-container-low inner-sunken focus:ring-2 focus:ring-primary outline-none font-body text-on-surface text-sm"
                 />
-                <button
-                  type="button"
-                  onClick={handleParse}
-                  className="text-xs font-bold text-primary hover:underline"
-                >
-                  Parse balance from message
-                </button>
+                <p className="text-[11px] text-on-surface-variant">
+                  Balance fills in automatically as you paste — no need to click
+                  anything.
+                </p>
                 {parseNotice && (
                   <p className="text-xs text-error font-semibold">
                     {parseNotice}
@@ -315,7 +321,6 @@ export default function OnboardingPage() {
                   onChange={(e) => updateBill(idx, { name: e.target.value })}
                   className="w-full h-11 px-4 pr-8 rounded-full border-none bg-surface focus:ring-2 focus:ring-primary outline-none font-body text-on-surface text-sm"
                 />
-                {/* Stacks vertically on mobile, side-by-side from sm breakpoint up — this is what fixes the overflow in your screenshot */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <input
                     type="number"
