@@ -6,19 +6,17 @@ import { requireOwnUserId } from "@/lib/auth";
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const userId = await requireOwnUserId();
+  const { id } = await params;
   const { categoryId } = await req.json();
 
   const [entry] = await db
     .select()
     .from(pendingEntries)
     .where(
-      and(
-        eq(pendingEntries.id, Number(params.id)),
-        eq(pendingEntries.userId, userId),
-      ),
+      and(eq(pendingEntries.id, Number(id)), eq(pendingEntries.userId, userId)),
     );
   if (!entry) return NextResponse.json({ error: "Not found" }, { status: 404 });
 

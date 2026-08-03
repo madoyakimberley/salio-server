@@ -1,14 +1,15 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/db";
 import { budgetCategories } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
 import { requireOwnUserId } from "@/lib/auth";
 
 export async function PATCH(
-  req: Request,
-  { params }: { params: { id: string } },
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const userId = await requireOwnUserId();
+  const { id } = await params;
   const { amount } = await req.json();
 
   const [cat] = await db
@@ -16,7 +17,7 @@ export async function PATCH(
     .from(budgetCategories)
     .where(
       and(
-        eq(budgetCategories.id, Number(params.id)),
+        eq(budgetCategories.id, Number(id)),
         eq(budgetCategories.userId, userId),
       ),
     );
