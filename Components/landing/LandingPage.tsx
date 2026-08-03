@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
   Heart,
@@ -26,8 +28,40 @@ import { ThemeToggle } from "../ThemeToggle";
 /* ---------------------------------------------------------- */
 
 function BunnyMascot() {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [pupil, setPupil] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    // How far the pupils can drift from center, in SVG user units.
+    const maxOffsetX = 3.5;
+    const maxOffsetY = 4.5;
+
+    function handleMouseMove(event: MouseEvent) {
+      const svg = svgRef.current;
+      if (!svg) return;
+
+      const rect = svg.getBoundingClientRect();
+      if (rect.width === 0) return;
+
+      // viewBox is 360x360, so this scales screen px back to user units.
+      const scale = 360 / rect.width;
+      const dx = (event.clientX - (rect.left + rect.width / 2)) * scale;
+      const dy = (event.clientY - (rect.top + rect.height / 2)) * scale;
+      const distance = Math.hypot(dx, dy) || 1;
+
+      setPupil({
+        x: (dx / distance) * Math.min(maxOffsetX, Math.abs(dx) / 6),
+        y: (dy / distance) * Math.min(maxOffsetY, Math.abs(dy) / 6),
+      });
+    }
+
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
   return (
     <svg
+      ref={svgRef}
       viewBox="0 0 360 360"
       xmlns="http://www.w3.org/2000/svg"
       className="h-full w-full"
@@ -112,11 +146,38 @@ function BunnyMascot() {
         opacity="0.35"
       />
 
-      {/* eyes */}
-      <ellipse cx="152" cy="180" rx="9" ry="12" fill="var(--on-surface)" />
-      <ellipse cx="208" cy="180" rx="9" ry="12" fill="var(--on-surface)" />
-      <circle cx="155" cy="175" r="2.6" fill="var(--surface-bright)" />
-      <circle cx="211" cy="175" r="2.6" fill="var(--surface-bright)" />
+      {/* eye sockets */}
+      <ellipse
+        cx="152"
+        cy="180"
+        rx="11"
+        ry="14"
+        fill="var(--surface-bright)"
+        stroke="var(--outline-variant)"
+        strokeWidth="1.5"
+      />
+      <ellipse
+        cx="208"
+        cy="180"
+        rx="11"
+        ry="14"
+        fill="var(--surface-bright)"
+        stroke="var(--outline-variant)"
+        strokeWidth="1.5"
+      />
+
+      {/* pupils, follow the cursor */}
+      <g
+        style={{
+          transform: `translate(${pupil.x}px, ${pupil.y}px)`,
+          transition: "transform 0.08s ease-out",
+        }}
+      >
+        <ellipse cx="152" cy="180" rx="7" ry="9" fill="var(--on-surface)" />
+        <ellipse cx="208" cy="180" rx="7" ry="9" fill="var(--on-surface)" />
+        <circle cx="154.5" cy="176" r="2.2" fill="var(--surface-bright)" />
+        <circle cx="210.5" cy="176" r="2.2" fill="var(--surface-bright)" />
+      </g>
 
       {/* nose + mouth */}
       <path
