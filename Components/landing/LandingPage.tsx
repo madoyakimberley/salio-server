@@ -1,5 +1,25 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import {
+  Heart,
+  Sparkles,
+  Star,
+  ArrowRight,
+  TrendingUp,
+  Wallet,
+  Lock,
+  PiggyBank,
+  Home,
+  Check,
+  Calendar,
+  Shield,
+  PieChart,
+  Utensils,
+  Bus,
+  Gamepad2,
+} from "lucide-react";
+// Adjust this import path if ThemeToggle lives somewhere else in Components/.
+import { ThemeToggle } from "../ThemeToggle";
 
 /* ---------------------------------------------------------- */
 /* Mascot                                                      */
@@ -203,24 +223,28 @@ function Navbar() {
           href="/"
           className="flex items-center gap-2 font-display text-lg font-bold text-on-background"
         >
-          <span aria-hidden className="text-xl">
-            💗
-          </span>
+          <Heart
+            size={20}
+            className="text-primary"
+            fill="currentColor"
+            strokeWidth={0}
+          />
           Salio
         </Link>
 
-        <nav className="flex items-center gap-2 md:gap-4">
+        <nav className="flex items-center gap-3 md:gap-4">
           <Link
             href="/login"
             className="hidden font-label text-sm font-medium text-on-surface-variant transition-colors hover:text-primary sm:inline-block"
           >
             Log in
           </Link>
+          <ThemeToggle />
           <Link
             href="/signup"
             className="jelly-button rounded-full bg-primary px-5 py-2.5 font-label text-sm font-semibold text-on-primary"
           >
-            Get Started ✨
+            Get Started
           </Link>
         </nav>
       </div>
@@ -239,26 +263,29 @@ function Hero() {
         {/* Copy */}
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-container px-3.5 py-1.5 font-label text-xs font-semibold text-on-primary-container">
-            🌸 New: Sakura Season Update!
+            <Sparkles size={14} />
+            New: Smart Bill Lock is live
           </span>
 
           <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.1] text-on-background sm:text-5xl">
             Master your money,
             <br />
-            <span className="text-primary">the Kawaii way.</span>
+            <span className="text-primary">minus the stress.</span>
           </h1>
 
           <p className="mt-4 max-w-md font-body text-base leading-relaxed text-on-surface-variant">
-            Turn financial stress into a joyful ritual. Salio helps you budget,
-            save, and grow your money with a smile. Ganbatte! 💖
+            Salio helps you budget, save, and grow your money in one place. See
+            what you have, lock what you owe, and spend the rest with
+            confidence.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <Link
               href="/signup"
-              className="jelly-button rounded-full bg-primary px-7 py-3.5 font-label text-sm font-semibold text-on-primary"
+              className="jelly-button inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-label text-sm font-semibold text-on-primary"
             >
-              Start Your Sakura Journey →
+              Create your free account
+              <ArrowRight size={16} />
             </Link>
             <span className="font-body text-sm text-on-surface-variant">
               Free for students forever.
@@ -271,28 +298,25 @@ function Hero() {
           <div className="floating-mascot relative aspect-square">
             <BunnyMascot />
 
-            <span
-              className="sparkle left-2 top-6 text-xl"
-              style={{ animationDelay: "0.4s" }}
-            >
-              ✨
-            </span>
-            <span
-              className="sparkle right-4 top-2 text-lg"
-              style={{ animationDelay: "1.2s" }}
-            >
-              ⭐
-            </span>
-            <span
-              className="sparkle bottom-10 left-0 text-lg"
-              style={{ animationDelay: "2s" }}
-            >
-              💫
-            </span>
+            <Sparkles
+              className="sparkle text-primary"
+              style={{ left: "8px", top: "24px", animationDelay: "0.4s" }}
+              size={22}
+            />
+            <Star
+              className="sparkle text-secondary"
+              style={{ right: "16px", top: "8px", animationDelay: "1.2s" }}
+              size={18}
+            />
+            <Sparkles
+              className="sparkle text-tertiary"
+              style={{ bottom: "40px", left: "0px", animationDelay: "2s" }}
+              size={16}
+            />
 
             <div className="cloud-card elevate-sticker absolute -left-4 top-8 flex items-center gap-2 rounded-lg bg-surface-bright px-3 py-2 sm:-left-8">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-tertiary-container text-tertiary">
-                📈
+                <TrendingUp size={16} />
               </span>
               <div className="leading-tight">
                 <p className="font-label text-[10px] font-medium text-on-surface-variant">
@@ -315,7 +339,7 @@ function Hero() {
 /* ---------------------------------------------------------- */
 
 type Feature = {
-  icon: string;
+  icon: ReactNode;
   iconBg: string;
   iconColor: string;
   title: string;
@@ -325,12 +349,12 @@ type Feature = {
 
 const features: Feature[] = [
   {
-    icon: "💳",
+    icon: <Wallet size={20} />,
     iconBg: "bg-primary-container",
     iconColor: "text-on-primary-container",
     title: "Financial Reality Check",
     description:
-      "See your combined balance across all accounts in one fluffy place. No more switching apps to figure out if you can afford that latte.",
+      "See your combined balance across all accounts in one place. No more switching apps to figure out if you can afford that latte.",
     preview: (
       <div className="inner-sunken flex items-center justify-between rounded bg-surface-container-low px-3.5 py-3">
         <div>
@@ -348,7 +372,7 @@ const features: Feature[] = [
     ),
   },
   {
-    icon: "🔒",
+    icon: <Lock size={20} />,
     iconBg: "bg-tertiary-container",
     iconColor: "text-on-tertiary-container",
     title: "Smart Bill Lock",
@@ -358,9 +382,10 @@ const features: Feature[] = [
       <div className="inner-sunken rounded bg-surface-container-low px-3.5 py-3">
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-1.5 font-label text-xs font-medium text-on-surface">
-            🏠 Rent Locked
+            <Home size={14} />
+            Rent Locked
           </span>
-          <span className="text-tertiary">✓</span>
+          <Check size={16} className="text-tertiary" />
         </div>
         <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface-container-highest">
           <div className="h-full w-4/5 rounded-full bg-tertiary" />
@@ -369,7 +394,7 @@ const features: Feature[] = [
     ),
   },
   {
-    icon: "🐰",
+    icon: <PiggyBank size={20} />,
     iconBg: "bg-secondary-container",
     iconColor: "text-on-secondary-container",
     title: "The Crash Pad",
@@ -378,7 +403,8 @@ const features: Feature[] = [
     preview: (
       <div className="inner-sunken flex items-center justify-between rounded bg-surface-container-low px-3.5 py-3">
         <span className="flex items-center gap-1.5 font-label text-xs font-medium text-on-surface">
-          🐷 Emergency
+          <PiggyBank size={14} />
+          Emergency
         </span>
         <span className="font-display text-sm font-bold text-on-surface">
           KES 5,000
@@ -387,22 +413,25 @@ const features: Feature[] = [
     ),
   },
   {
-    icon: "✨",
+    icon: <PieChart size={20} />,
     iconBg: "bg-primary-container",
     iconColor: "text-primary",
-    title: "Anime-Inspired Tracking",
+    title: "Visual Spending Tracking",
     description:
-      "Watch your savings grow with cute mascots, satisfying animations, and bubbly progress bars. Budgeting is now your favorite game.",
+      "Watch your spending split into clear categories with progress bars that update as you go. Budgeting you can actually see.",
     preview: (
       <div className="flex flex-wrap gap-2">
-        <span className="rounded-full bg-primary-container px-3 py-1 font-label text-xs font-medium text-on-primary-container">
-          🍜 Food
+        <span className="inline-flex items-center gap-1 rounded-full bg-primary-container px-3 py-1 font-label text-xs font-medium text-on-primary-container">
+          <Utensils size={12} />
+          Food
         </span>
-        <span className="rounded-full bg-secondary-container px-3 py-1 font-label text-xs font-medium text-on-secondary-container">
-          🚌 Transport
+        <span className="inline-flex items-center gap-1 rounded-full bg-secondary-container px-3 py-1 font-label text-xs font-medium text-on-secondary-container">
+          <Bus size={12} />
+          Transport
         </span>
-        <span className="rounded-full bg-tertiary-container px-3 py-1 font-label text-xs font-medium text-on-tertiary-container">
-          🎮 Fun
+        <span className="inline-flex items-center gap-1 rounded-full bg-tertiary-container px-3 py-1 font-label text-xs font-medium text-on-tertiary-container">
+          <Gamepad2 size={12} />
+          Fun
         </span>
       </div>
     ),
@@ -417,9 +446,8 @@ function FeatureGrid() {
           Your Money, Demystified.
         </h2>
         <p className="mt-3 font-body text-on-surface-variant">
-          We replaced complex spreadsheets with cloud cards and jelly buttons.
-          Because understanding your finances shouldn&apos;t feel like a math
-          test.
+          We replaced complex spreadsheets with simple cards and clear numbers.
+          Understanding your finances shouldn&apos;t feel like a math test.
         </p>
       </div>
 
@@ -430,7 +458,7 @@ function FeatureGrid() {
             className="cloud-card rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-6"
           >
             <span
-              className={`flex h-11 w-11 items-center justify-center rounded-full text-lg ${feature.iconBg} ${feature.iconColor}`}
+              className={`flex h-11 w-11 items-center justify-center rounded-full ${feature.iconBg} ${feature.iconColor}`}
             >
               {feature.icon}
             </span>
@@ -452,34 +480,43 @@ function FeatureGrid() {
 /* Why choose Salio                                              */
 /* ---------------------------------------------------------- */
 
-const reasons = [
+type Reason = {
+  icon: ReactNode;
+  iconBg: string;
+  iconColor: string;
+  title: string;
+  description: string;
+};
+
+const reasons: Reason[] = [
   {
-    icon: "💳",
+    icon: <Wallet size={18} />,
     iconBg: "bg-primary-container",
     iconColor: "text-on-primary-container",
     title: "See all your cash in one place",
     description: "No more guessing what's left across three different apps.",
   },
   {
-    icon: "🗓️",
+    icon: <Calendar size={18} />,
     iconBg: "bg-secondary-container",
     iconColor: "text-on-secondary-container",
     title: "Never miss a bill again",
     description: "Friendly reminders for due dates, sent before it's urgent.",
   },
   {
-    icon: "🐰",
+    icon: <Shield size={18} />,
     iconBg: "bg-tertiary-container",
     iconColor: "text-on-tertiary-container",
     title: "Build your student safety net",
     description: "Save a little, stress less, one automated drop at a time.",
   },
   {
-    icon: "✨",
+    icon: <PieChart size={18} />,
     iconBg: "bg-primary-container",
     iconColor: "text-primary",
-    title: "Kawaii budgeting made simple",
-    description: "Finance doesn't have to be boring to actually work.",
+    title: "Budgeting made simple",
+    description:
+      "Clear categories and visuals, not spreadsheets and guesswork.",
   },
 ];
 
@@ -489,7 +526,7 @@ function WhyChoose() {
       <div className="mx-auto max-w-6xl px-mobile py-16 md:px-desktop md:py-20">
         <div className="mx-auto max-w-xl text-center">
           <h2 className="font-display text-3xl font-extrabold text-on-background sm:text-4xl">
-            Ganbatte, student! 🎓
+            Built for student life
           </h2>
           <p className="mt-3 font-body text-on-surface-variant">
             Here&apos;s exactly why students sign up, and why it&apos;s worth
@@ -504,7 +541,7 @@ function WhyChoose() {
               className="cloud-card flex items-start gap-4 rounded-lg bg-surface-bright p-5"
             >
               <span
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-base ${reason.iconBg} ${reason.iconColor}`}
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${reason.iconBg} ${reason.iconColor}`}
               >
                 {reason.icon}
               </span>
@@ -531,37 +568,40 @@ function WhyChoose() {
 function CtaBanner() {
   return (
     <section className="mx-auto max-w-6xl px-mobile pb-20 md:px-desktop">
-      <div className="cloud-card relative overflow-hidden rounded-xl bg-gradient-to-br from-primary-container via-surface-container-low to-tertiary-container/50 px-8 py-14 text-center sm:px-14">
-        <span className="sparkle left-8 top-6 text-xl" aria-hidden>
-          ✨
-        </span>
-        <span
-          className="sparkle right-10 bottom-8 text-lg"
-          style={{ animationDelay: "1.5s" }}
-          aria-hidden
-        >
-          🌸
-        </span>
+      {/* Solid container-tinted background instead of a multi-hue gradient,
+          so text stays legible in both light and dark mode. */}
+      <div className="cloud-card relative overflow-hidden rounded-xl bg-primary-container px-8 py-14 text-center sm:px-14">
+        <Sparkles
+          className="sparkle text-on-primary-container/30"
+          style={{ left: "32px", top: "24px" }}
+          size={20}
+        />
+        <Star
+          className="sparkle text-on-primary-container/30"
+          style={{ right: "40px", bottom: "32px", animationDelay: "1.5s" }}
+          size={18}
+        />
 
         <h2 className="font-display text-3xl font-extrabold text-on-primary-container sm:text-4xl">
           Ready to level up?
         </h2>
-        <p className="mx-auto mt-3 max-w-md font-body text-on-surface-variant">
-          Join thousands of students managing their money the Kawaii way.
+        <p className="mx-auto mt-3 max-w-md font-body text-on-primary-container/80">
+          Join thousands of students taking control of their finances.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/signup"
-            className="jelly-button rounded-full bg-primary px-8 py-3.5 font-label text-sm font-semibold text-on-primary"
+            className="jelly-button inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 font-label text-sm font-semibold text-on-primary"
           >
-            Get Started ✨
+            Get Started
+            <ArrowRight size={16} />
           </Link>
           <Link
             href="/login"
-            className="font-label text-sm font-semibold text-on-surface-variant transition-colors hover:text-primary"
+            className="font-label text-sm font-semibold text-on-primary-container transition-opacity hover:opacity-80"
           >
-            I already have an account →
+            I already have an account
           </Link>
         </div>
       </div>
@@ -578,11 +618,15 @@ function Footer() {
     <footer className="border-t border-outline-variant/60">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-mobile py-8 font-body text-sm text-on-surface-variant md:flex-row md:px-desktop">
         <span className="flex items-center gap-1.5 font-display font-semibold text-on-surface">
-          💗 Salio
+          <Heart
+            size={16}
+            className="text-primary"
+            fill="currentColor"
+            strokeWidth={0}
+          />
+          Salio
         </span>
-        <p>
-          &copy; {new Date().getFullYear()} Salio. Made with love for students.
-        </p>
+        <p>&copy; {new Date().getFullYear()} Salio. Made for students.</p>
       </div>
     </footer>
   );
