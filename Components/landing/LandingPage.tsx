@@ -40,13 +40,20 @@ function BunnyMascot() {
       const svg = svgRef.current;
       if (!svg) return;
 
-      const rect = svg.getBoundingClientRect();
-      if (rect.width === 0) return;
+      // Convert the screen point into the SVG's own coordinate space via
+      // its current transform matrix. This stays accurate even while the
+      // mascot is being rotated/translated by the floating animation,
+      // unlike a plain getBoundingClientRect() scale approximation.
+      const ctm = svg.getScreenCTM();
+      if (!ctm) return;
 
-      // viewBox is 360x360, so this scales screen px back to user units.
-      const scale = 360 / rect.width;
-      const dx = (event.clientX - (rect.left + rect.width / 2)) * scale;
-      const dy = (event.clientY - (rect.top + rect.height / 2)) * scale;
+      const point = svg.createSVGPoint();
+      point.x = event.clientX;
+      point.y = event.clientY;
+      const local = point.matrixTransform(ctm.inverse());
+
+      const dx = local.x - 180;
+      const dy = local.y - 180;
       const distance = Math.hypot(dx, dy) || 1;
 
       setPupil({
@@ -146,14 +153,16 @@ function BunnyMascot() {
         opacity="0.35"
       />
 
-      {/* eye sockets */}
+      {/* eye sockets — fixed colors on purpose, so they stay visible against
+          the head fill in both light and dark mode instead of flipping with
+          the theme */}
       <ellipse
         cx="152"
         cy="180"
         rx="11"
         ry="14"
-        fill="var(--surface-bright)"
-        stroke="var(--outline-variant)"
+        fill="#ffffff"
+        stroke="#00000022"
         strokeWidth="1.5"
       />
       <ellipse
@@ -161,8 +170,8 @@ function BunnyMascot() {
         cy="180"
         rx="11"
         ry="14"
-        fill="var(--surface-bright)"
-        stroke="var(--outline-variant)"
+        fill="#ffffff"
+        stroke="#00000022"
         strokeWidth="1.5"
       />
 
@@ -173,10 +182,10 @@ function BunnyMascot() {
           transition: "transform 0.08s ease-out",
         }}
       >
-        <ellipse cx="152" cy="180" rx="7" ry="9" fill="var(--on-surface)" />
-        <ellipse cx="208" cy="180" rx="7" ry="9" fill="var(--on-surface)" />
-        <circle cx="154.5" cy="176" r="2.2" fill="var(--surface-bright)" />
-        <circle cx="210.5" cy="176" r="2.2" fill="var(--surface-bright)" />
+        <ellipse cx="152" cy="180" rx="7" ry="9" fill="#2b2320" />
+        <ellipse cx="208" cy="180" rx="7" ry="9" fill="#2b2320" />
+        <circle cx="154.5" cy="176" r="2.2" fill="#ffffff" />
+        <circle cx="210.5" cy="176" r="2.2" fill="#ffffff" />
       </g>
 
       {/* nose + mouth */}
