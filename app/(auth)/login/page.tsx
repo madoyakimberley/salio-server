@@ -104,7 +104,7 @@ export default function LoginPage() {
             </div>
 
             <div className="space-y-2">
-              <div className="flex justify-between items-center">
+              {/* <div className="flex justify-between items-center">
                 <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-on-surface-variant">
                   <Lock size={14} /> Password
                 </label>
@@ -114,7 +114,7 @@ export default function LoginPage() {
                 >
                   Forgot?
                 </Link>
-              </div>
+              </div> */}
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
